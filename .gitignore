@@ -1,0 +1,4 @@
+build/
+sensor_node
+ipc_security_broker
+telemetry_genai_client
