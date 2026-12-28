@@ -1,7 +1,7 @@
 # QNX SIL - Precision Irrigation
 
-SCSE 3143 Ubiquitous Computing - QNX assignment
-Group: Error_505 (Omar Qaid, Garrah Thabit, Omar Elnamla, Saleh Nabil)
+SCSE 3143 Ubiquitous Computing - QNX SIL implementation code
+Group: Error_505
 
 Our project simulates a rice field irrigation controller on QNX (software in the loop, no real hardware).
 We show two problems on the shared gate/pump data and how QNX fixes them:
@@ -12,15 +12,26 @@ We show two problems on the shared gate/pump data and how QNX fixes them:
 
 In resolved mode we use one mutex with PTHREAD_PRIO_INHERIT for all writes, so both problems go away.
 
-## Programs
+## Members and modules
 
-- sensor_node: gate_ctrl, watchdog, level_sensor, field_env, irrigation_sched threads
-- ipc_security_broker: message passing server (name_attach, MsgReceive, MsgReply), checks token and CRC32
-- telemetry_genai_client: telemetry_agg, udp_bridge, fault_injector (CPU hog)
+| Member | Matric | Module |
+|---|---|---|
+| Garrah Thabit | A24CS4013 | level_sensor, field_env, irrigation_sched (src/sensor_node.c) |
+| Omar Qaid | A24CS0027 | gate_ctrl, watchdog (src/sensor_node.c) |
+| Omar Elnamla | A24CS0026 | src/ipc_security_broker.c |
+| Saleh Nabil | A24CS0028 | src/telemetry_genai_client.c, deadlock experiment |
+
+## Files
+
+- src/: source code of the three programs, plus common.c and common.h
+- Makefile: builds the three programs
+- run_demo.sh: runs one experiment and records the kernel trace
+- results/: console logs, CSV files and the .kev traces of our runs
+- deadlock_experiment/: separate copy of the code with the deadlock alert modes
 
 ## How to build
 
-Open the QNX SDP environment (qnxsdp-env.bat on Windows) then run:
+Open the QNX SDP 8.0 environment (qnxsdp-env.bat on Windows) then run:
 
     make
 
@@ -29,6 +40,24 @@ Open the QNX SDP environment (qnxsdp-env.bat on Windows) then run:
     sh run_demo.sh baseline
     sh run_demo.sh resolved
 
-Each run takes about 30 seconds and prints a summary (worst response time, deadline misses, lost updates).
-Logs, CSV files and the .kev trace files are saved in the results folder.
-We opened the .kev files in the System Profiler to check the timing.
+Each run takes about 30 seconds. The .kev files open in the Momentics System Profiler.
+
+## Our results (30 s runs)
+
+| | baseline | resolved |
+|---|---|---|
+| gate_ctrl worst response (deadline 20 ms) | 41.13 ms | 9.52 ms |
+| gate_ctrl deadline misses | 30 of 300 | 0 of 300 |
+| lost gate updates | 30 of 330 | 0 of 330 |
+
+These numbers are in results/console_baseline.txt and results/console_resolved.txt.
+
+## Deadlock experiment
+
+This part has not been built or run on QNX yet, so we do not report a result for it.
+See deadlock_experiment/README.md.
+
+## AI usage
+
+The initial code was written with the help of Claude (Anthropic).
+We built it, ran it on the QNX target and collected the results ourselves.
