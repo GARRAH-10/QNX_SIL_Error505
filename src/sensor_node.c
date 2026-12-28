@@ -173,6 +173,11 @@ static void job_level_sensor(uint32_t k)
 {
     float level = 10.0f + 4.0f * sinf((float)k * 0.05f);   /* simulated paddy water level */
     spin_us(LEVEL_WORK_US / 2);                            /* sample + filter */
+    if (level <= 0.0f) {
+        printf("[level_sensor] WARNING: bad reading ignored (reading %u)\n", k);
+        sh->hb_level++;
+        return;
+    }
     gate_lock(sh);
     sh->gate.level_cm = level;
     gate_unlock(sh);

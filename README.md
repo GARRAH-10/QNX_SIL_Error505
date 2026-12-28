@@ -59,5 +59,5 @@ See deadlock_experiment/README.md.
 
 ## AI usage
 
-The initial code was written with the help of Claude (Anthropic).
+The code was written with the help of Claude (Anthropic).
 We built it, ran it on the QNX target and collected the results ourselves.
