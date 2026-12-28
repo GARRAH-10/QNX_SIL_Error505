@@ -1,0 +1,99 @@
+====================================================
+ Group Error_505 - QNX SIL run, mode = baseline, 30 s
+ Wed Dec  9 07:33:26 UTC 2026
+====================================================
+[calib] 349.0 loops per microsecond
+[sensor_node] mode=baseline duration=30 s, frame 0 starts in 2.9 s
+[sensor_node] lock on gate_pump_state: binary semaphore (no priority inheritance), irrigation_sched writes WITHOUT lock
+[gate_ctrl] job 6 released at +502 ms: response 37.03 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 16 released at +1502 ms: response 38.26 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 26 released at +2502 ms: response 28.31 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 36 released at +3502 ms: response 37.50 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 46 released at +4502 ms: response 35.53 ms  >>> DEADLINE MISS (D=20 ms)
+[status t= 5s] gate_ctrl worst 38.26 ms, misses 5/48 | lost gate updates 5/53
+[gate_ctrl] job 56 released at +5502 ms: response 33.13 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 66 released at +6502 ms: response 30.02 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 76 released at +7502 ms: response 37.03 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 86 released at +8502 ms: response 28.07 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 96 released at +9502 ms: response 35.67 ms  >>> DEADLINE MISS (D=20 ms)
+[status t=10s] gate_ctrl worst 38.26 ms, misses 10/98 | lost gate updates 10/108
+[gate_ctrl] job 106 released at +10502 ms: response 28.26 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 116 released at +11502 ms: response 38.37 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 126 released at +12502 ms: response 29.43 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 136 released at +13502 ms: response 36.58 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 146 released at +14502 ms: response 31.19 ms  >>> DEADLINE MISS (D=20 ms)
+[status t=15s] gate_ctrl worst 38.37 ms, misses 15/148 | lost gate updates 15/163
+[gate_ctrl] job 156 released at +15502 ms: response 35.60 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 166 released at +16502 ms: response 29.61 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 176 released at +17502 ms: response 35.83 ms  >>> DEADLINE M[calib] 535.8 loops per microsecond
+[telemetry] mode=baseline (from sensor_node), inject=all, UDP -> 10.0.2.2:5005
+[udp_bridge] -> 10.0.2.2:5005 {"group":"Error_505","mode":"baseline","frame":0,"level_cm":10.79,"soil":0.0,"temp_c":0.0,"pump":1,"gates":"1111","accepted":5,"rejected":0}
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[udp_bridge] -> 10.0.2.2:5005 {"group":"Error_505","mode":"baseline","frame":10,"level_cm":6.47,"soil":37.1,"temp_c":28.5,"pump":1,"gates":"1111","accepted":115,"rejected":2}
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[udp_brISS (D=20 ms)
+[gate_ctrl] job 186 released at +18502 ms: response 28.46 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 196 released at +19502 ms: response 41.13 ms  >>> DEADLINE MISS (D=20 ms)
+[status t=20s] gate_ctrl worst 41.13 ms, misses 20/198 | lost gate updates 20/218
+[gate_ctrl] job 206 released at +20502 ms: response 31.65 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 216 released at +21502 ms: response 35.97 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 226 released at +22502 ms: response 27.29 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 236 released at +23502 ms: response 37.50 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 246 released at +24502 ms: response 28.70 ms  >>> DEADLINE MISS (D=20 ms)
+[status t=25s] gate_ctrl worst 41.13 ms, misses 25/248 | lost gate updates 25/273
+[gate_ctrl] job 256 released at +25502 ms: response 37.88 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 266 released at +26502 ms: response 30.56 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 276 released at +27502idge] -> 10.0.2.2:5005 {"group":"Error_505","mode":"baseline","frame":20,"level_cm":7.20,"soil":32.2,"temp_c":27.4,"pump":1,"gates":"1111","accepted":225,"rejected":4}
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+
+================ telemetry_genai_client summary  (mode=baseline, 30 s) ================
+task               prio   D(ms)   jobs  worst(ms)   avg(ms)   wcet(ms)  misses
+telemetry_agg        20    1000     30      43.19     35.59      43.06       0
+udp_bridge           10    2000     15      48.21      7.74      47.83       0
+fault_injector       40    1000     30      33.30     27.10      33.21       0
+[log] per-job results written to results/telemetry_baseline.csv
+ ms: response 36.69 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 286 released at +28502 ms: response 27.56 ms  >>> DEADLINE MISS (D=20 ms)
+[gate_ctrl] job 296 released at +29502 ms: response 36.78 ms  >>> DEADLINE MISS (D=20 ms)
+[status t=30s] gate_ctrl worst 41.13 ms, misses 30/298 | lost gate updates 30/328
+
+================ sensor_node summary  (mode=baseline, 30 s) ================
+task               prio   D(ms)   jobs  worst(ms)   avg(ms)   wcet(ms)  misses
+gate_ctrl            60      20    300      41.13      4.52      41.02      30
+watchdog             55     500     60       0.70      0.36       0.26       0
+level_sensor         50     100    300       6.91      1.80       6.02       0
+field_env            40    1000     30       5.20      3.43       5.05       0
+irrigation_sched     35    1000     30      10.29      3.76      10.15       0
+lost gate updates (race on gate_pump_state): 30 of 330 writes
+[log] per-job results written to results/sensor_node_baseline.csv
+[broker] attached as 'irrig_broker' (chid 1), running 38 s
+[broker] telemetry client registered for alert pulses
+[broker] REJECTED message seq 9004: bad token or CRC32
+[broker] REJECTED message seq 9009: bad token or CRC32
+[broker] REJECTED message seq 9014: bad token or CRC32
+[broker] REJECTED message seq 9019: bad token or CRC32
+[broker] REJECTED message seq 9024: bad token or CRC32
+[broker] REJECTED message seq 9029: bad token or CRC32
+
+================ ipc_security_broker summary  (mode=-, 38 s) ================
+task               prio   D(ms)   jobs  worst(ms)   avg(ms)   wcet(ms)  misses
+ipc_broker           45      50    330       1.18      0.03       0.00       0
+messages accepted 330, rejected 6
+[log] per-job results written to results/ipc_broker.csv
+
+Done. Files in results/:
+total 5328
+-rw-r--r--  1 root root    6993 2026-12-09 07:34 console_baseline.txt
+-rw-r--r--  1 root root   12424 2026-12-09 07:34 ipc_broker_baseline.csv
+-rw-r--r--  1 root root   27659 2026-12-09 07:34 sensor_node_baseline.csv
+-rw-r--r--  1 root root    3261 2026-12-09 07:34 telemetry_baseline.csv
+-rw-r--r--  1 root root 2677271 2026-12-09 07:34 trace_baseline.kev

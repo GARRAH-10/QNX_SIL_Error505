@@ -1,0 +1,74 @@
+====================================================
+ Group Error_505 - QNX SIL run, mode = resolved, 30 s
+ Wed Dec  9 07:34:08 UTC 2026
+====================================================
+[calib] 489.0 loops per microsecond
+[telemetry] mode=resolved (from sensor_node), inject=all, UDP -> 10.0.2.2:5005
+[udp_bridge] -> 10.0.2.2:5005 {"group":"Error_505","mode":"resolved","frame":0,"level_cm":10.79,"soil":0.0,"temp_c":0.0,"pump":1,"gates":"1111","accepted":5,"rejected":0}
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[udp_bridge] -> 10.0.2.2:5005 {"group":"Error_505","mode":"resolved","frame":10,"level_cm":6.47,"soil":37.1,"temp_c":28.5,"pump":1,"gates":"1111","accepted":115,"rejected":2}
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[udp_bridge] -> 10.0.2.2:5005 {"group":"Error_505","mode":"resolved","frame":20,"level_cm":7.20,"soil":32.2,"temp_c":27.4,"pump":1,"gates":"1111","accepted":225,"rejected":4}
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+[fault_injector] tampered message refused by broker: Bad message
+[alert_listener] SECURITY ALERT pulse from broker: a message was rejected
+
+================ telemetry_genai_client summary  (mode=resolved, 30 s) ================
+task               prio   D(ms)   jobs  worst(ms)   avg(ms)   wcet(ms)  misses
+telemetry_agg        20    1000     30      45.56     33.24      45.32       0
+udp_bridge           10    2000     15      13.11      5.17      13.04       0
+fault_injector       40    1000     30      42.51     30.19      33.97       0
+[log] per-job results written to results/telemetry_resolved.csv
+[calib] 502.6 loops per microsecond
+[sensor_node] mode=resolved duration=30 s, frame 0 starts in 2.2 s
+[sensor_node] lock on gate_pump_state: pthread mutex, PTHREAD_PRIO_INHERIT
+[status t= 5s] gate_ctrl worst 6.73 ms, misses 0/48 | lost gate updates 0/53
+[status t=10s] gate_ctrl worst 7.00 ms, misses 0/98 | lost gate updates 0/108
+[status t=15s] gate_ctrl worst 9.52 ms, misses 0/148 | lost gate updates 0/163
+[status t=20s] gate_ctrl worst 9.52 ms, misses 0/198 | lost gate updates 0/218
+[status t=25s] gate_ctrl worst 9.52 ms, misses 0/248 | lost gate updates 0/273
+[status t=30s] gate_ctrl worst 9.52 ms, misses 0/298 | lost gate updates 0/328
+
+================ sensor_node summary  (mode=resolved, 30 s) ================
+task               prio   D(ms)   jobs  worst(ms)   avg(ms)   wcet(ms)  misses
+gate_ctrl            60      20    300       9.52      2.38       9.22       0
+watchdog             55     500     60       0.75      0.42       0.36       0
+level_sensor         50     100    300       4.26      2.43       4.04       0
+field_env            40    1000     30       6.89      4.95       6.68       0
+irrigation_sched     35    1000     30       7.20      4.96       7.11       0
+lost gate updates (race on gate_pump_state): 0 of 330 writes
+[log] per-job results written to results/sensor_node_resolved.csv
+[broker] attached as 'irrig_broker' (chid 1), running 38 s
+[broker] telemetry client registered for alert pulses
+[broker] REJECTED message seq 9004: bad token or CRC32
+[broker] REJECTED message seq 9009: bad token or CRC32
+[broker] REJECTED message seq 9014: bad token or CRC32
+[broker] REJECTED message seq 9019: bad token or CRC32
+[broker] REJECTED message seq 9024: bad token or CRC32
+[broker] REJECTED message seq 9029: bad token or CRC32
+
+================ ipc_security_broker summary  (mode=-, 38 s) ================
+task               prio   D(ms)   jobs  worst(ms)   avg(ms)   wcet(ms)  misses
+ipc_broker           45      50    330       0.11      0.02       0.00       0
+messages accepted 330, rejected 6
+[log] per-job results written to results/ipc_broker.csv
+
+Done. Files in results/:
+total 10504
+-rw-r--r--  1 root root    7361 2026-12-09 07:34 console_baseline.txt
+-rw-r--r--  1 root root    4253 2026-12-09 07:34 console_resolved.txt
+-rw-r--r--  1 root root   12424 2026-12-09 07:34 ipc_broker_baseline.csv
+-rw-r--r--  1 root root   12416 2026-12-09 07:34 ipc_broker_resolved.csv
+-rw-r--r--  1 root root   27659 2026-12-09 07:34 sensor_node_baseline.csv
+-rw-r--r--  1 root root   27597 2026-12-09 07:34 sensor_node_resolved.csv
+-rw-r--r--  1 root root    3261 2026-12-09 07:34 telemetry_baseline.csv
+-rw-r--r--  1 root root    3261 2026-12-09 07:34 telemetry_resolved.csv
+-rw-r--r--  1 root root 2677271 2026-12-09 07:34 trace_baseline.kev
+-rw-r--r--  1 root root 2602631 2026-12-09 07:34 trace_resolved.kev
