@@ -63,5 +63,5 @@ See deadlock_experiment/README.md.
 
 ## AI usage
 
-The code was written with the help of Claude (Anthropic).
-We built it, ran it on the QNX target and collected the results ourselves.
+The group used one generative-AI assistant, Claude (Anthropic), as a support tool, including when writing the code.
+The group built the project, ran it on the QNX target, recorded the traces and compared the results.
