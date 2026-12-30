@@ -27,6 +27,7 @@ In resolved mode we use one mutex with PTHREAD_PRIO_INHERIT for all writes, so b
 - Makefile: builds the three programs
 - run_demo.sh: runs one experiment and records the kernel trace
 - results/: console logs, CSV files and the .kev traces of our runs
+- docs/: our notes on the QNX run, the gate_ctrl timing and the deadlock
 - deadlock_experiment/: separate copy of the code with the deadlock alert modes
 
 ## How to build
@@ -51,6 +52,9 @@ Each run takes about 30 seconds. The .kev files open in the Momentics System Pro
 | lost gate updates | 30 of 330 | 0 of 330 |
 
 These numbers are in results/console_baseline.txt and results/console_resolved.txt.
+
+Note: the .kev traces and results are from our run on 9 December. The faulty reading check in level_sensor
+was added after that run. We only checked it with gcc on the host, and it has not been run on QNX yet.
 
 ## Deadlock experiment
 
